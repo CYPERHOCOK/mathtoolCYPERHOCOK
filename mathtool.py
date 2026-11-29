@@ -1,6 +1,7 @@
 """Точка входа mathtool: ввод, вызов расчётов и вывод результатов."""
 
 import sys
+from time import perf_counter
 
 from calc import arrays, equation, integration, series, sorting, stats
 from cli import build_parser
@@ -151,10 +152,19 @@ def handle_sort(args):
     values = read_array(args.input)
     method = sorting.METHODS[args.method]
     descending = args.order == "desc"
-    method(values, descending)
+    measure(f"sort ({args.method})", method, values, descending)
     write_array(values, args.output)
     print("Массив отсортирован.")
     return 0
+
+
+def measure(name, operation, *parameters):
+    """Выполнить операцию и вывести время без учёта чтения и записи."""
+    start = perf_counter()
+    result = operation(*parameters)
+    elapsed = perf_counter() - start
+    print(f"Время операции {name}: {elapsed:.6f} с", file=sys.stderr)
+    return result
 
 
 def handle_search(args):
