@@ -13,16 +13,19 @@
 stdin:
 <пусто>
 stdout:
-usage: mathtool [-h] {solve,stats,series,integrate} ...
+usage: mathtool [-h] {solve,stats,series,integrate,fill,sort,search} ...
 
 Уравнения, статистика, ряды и интегралы.
 
 positional arguments:
-  {solve,stats,series,integrate}
+  {solve,stats,series,integrate,fill,sort,search}
     solve               Решение уравнения
     stats               Показатели последовательности
     series              Сумма знакочередующегося ряда
     integrate           Метод левых прямоугольников
+    fill                Генерация массива
+    sort                Сортировка массива
+    search              Двоичный поиск
 
 options:
   -h, --help            show this help message and exit
@@ -37,16 +40,19 @@ stderr:
 stdin:
 <пусто>
 stdout:
-usage: mathtool [-h] {solve,stats,series,integrate} ...
+usage: mathtool [-h] {solve,stats,series,integrate,fill,sort,search} ...
 
 Уравнения, статистика, ряды и интегралы.
 
 positional arguments:
-  {solve,stats,series,integrate}
+  {solve,stats,series,integrate,fill,sort,search}
     solve               Решение уравнения
     stats               Показатели последовательности
     series              Сумма знакочередующегося ряда
     integrate           Метод левых прямоугольников
+    fill                Генерация массива
+    sort                Сортировка массива
+    search              Двоичный поиск
 
 options:
   -h, --help            show this help message and exit
@@ -123,6 +129,10 @@ options:
   --from START         Нижний предел
   --to END             Верхний предел
   --steps STEPS        Количество шагов от 1 до 100000
+
+Допустимые пределы для --from и --to:
+  ratio: [0; 20]
+  root: (-5; 5)
 
 stderr:
 <пусто>
@@ -1450,3 +1460,107 @@ stderr:
 Цикл интегрирования принимает произвольную подынтегральную функцию.
 Для ratio ошибка при 10000 шагах приблизительно в 10 раз меньше ошибки при 1000.
 Импорт mathtool, cli и calc не выполняет ввод-вывод.
+
+ЛАБОРАТОРНАЯ РАБОТА 3 — ОБРАБОТКА МАССИВОВ
+
+Запускать из папки mathtool. Строка времени у sort пишется в stderr и меняется
+от запуска к запуску. Остальные результаты ниже приведены в порядке вывода.
+
+python mathtool.py fill -c 5 --seed 42
+63 -72 -94 89 -30
+Повторный запуск с тем же seed даёт ту же строку. Код 0.
+
+python mathtool.py fill -c 0
+stderr: ОШИБКА: количество элементов вне диапазона 1..1000000
+Код 1. Такой же код при -c 1000001.
+
+python mathtool.py fill -c 5 --min 9 --max 3
+stderr: ОШИБКА: границы должны удовлетворять -100 <= min <= max <= 100
+Код 1. Такой же код при --min -101.
+
+python mathtool.py sort -m bubble -i example.txt
+-76 -5 24 43 81
+Массив отсортирован.
+Код 0.
+
+python mathtool.py sort -m selection -i example.txt -o example_sorted.txt
+Записано элементов: 5 в файл example_sorted.txt
+Массив отсортирован.
+Файл example_sorted.txt содержит -76 -5 24 43 81 и перевод строки. Код 0.
+
+python mathtool.py sort -m insertion -i example.txt
+-76 -5 24 43 81
+Массив отсортирован.
+Код 0. Именно эта строка чисел лежит в example_sorted.txt.
+
+python mathtool.py sort -m counting -i example.txt --order desc
+81 43 24 -5 -76
+Массив отсортирован.
+Код 0.
+
+Для каждого метода bubble, selection, insertion, counting проверены оба направления.
+Пример ручного ввода, PowerShell:
+"3, -2 3 1" | python mathtool.py sort -m insertion --order asc
+-2 1 3 3
+Массив отсортирован.
+С --order desc первая строка будет 3 3 1 -2.
+Готовый и обратный порядок: -100 1 2 100 и 100 2 1 -100 дают
+-100 1 2 100 при asc и 100 2 1 -100 при desc.
+Для массива 7 результат в обоих случаях — 7. Успешные запуски дают код 0.
+Для ввода с клавиатуры запустить sort без -i, ввести числа и нажать Enter
+на пустой строке. При передаче через конвейер поддерживается конец потока.
+
+python mathtool.py search -v 43 -i example_sorted.txt
+Значение 43 имеет элемент с индексом 4.
+Код 0.
+
+python mathtool.py search -v 15 -i example_sorted.txt
+stderr: Значение 15 не найдено.
+Код 1.
+
+python mathtool.py search -v 43 -i example.txt
+stderr: ОШИБКА: массив не упорядочен по возрастанию
+Код 1.
+
+python mathtool.py search -v 1001 -i example.txt
+stderr: ОШИБКА: искомое значение вне диапазона -1000..1000
+Код 1.
+
+"1 1.5" | python mathtool.py sort -m bubble
+stderr: ОШИБКА: 1.5 не является целым числом
+Код 1. Пустой массив и число 101 также отвергаются с кодом 1.
+
+python mathtool.py sort -m bubble -i missing.txt
+stderr: ошибка открытия файла missing.txt. Код 1.
+
+python mathtool.py fill -c 2 -o missing-folder/out.txt
+stderr: ошибка записи файла. Код 1.
+
+python mathtool.py sort -m quick
+stderr: сообщение argparse о неизвестном методе. Код 2.
+
+Замеры времени, секунды
+Входные файлы benchmark/input_1000.txt, input_3000.txt и input_10000.txt
+созданы командой fill с --seed 1. Каждый запуск заново читал исходный файл.
+Замерена только сортировка. Выходные файлы всех методов и запусков сравнены.
+Пример воспроизведения
+python mathtool.py sort -m bubble -i benchmark/input_1000.txt -o sorted_1000.txt
+
+Элементов  Метод      Замер 1    Замер 2    Замер 3    Среднее
+     1000  bubble      0.084123   0.090079   0.085443   0.086548
+     1000  selection   0.051481   0.051118   0.053824   0.052141
+     1000  insertion   0.042546   0.042624   0.045173   0.043448
+     1000  counting    0.000194   0.000233   0.000199   0.000209
+     3000  bubble      0.805387   0.806471   0.803788   0.805215
+     3000  selection   0.462101   0.567244   0.466320   0.498555
+     3000  insertion   0.453828   0.439932   0.420112   0.437957
+     3000  counting    0.000525   0.000512   0.000634   0.000557
+    10000  bubble      9.250648   8.967442   9.526095   9.248062
+    10000  selection   5.213684   5.121437   5.137144   5.157422
+    10000  insertion   4.544145   4.535473   4.517468   4.532362
+    10000  counting    0.001670   0.001595   0.001611   0.001625
+
+На этих массивах сортировка подсчётом была самой быстрой при всех трёх размерах.
+При росте массива с 1000 до 10000 элементов время пузырька и выбора
+растёт значительно быстрее, чем время подсчёта. Методы с вложенными
+циклами выполняют примерно квадратичное число операций на этих данных.
