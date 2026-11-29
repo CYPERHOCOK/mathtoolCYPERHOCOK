@@ -21,4 +21,14 @@ def bubble(values, descending=False):
             break
 
 
-METHODS = {"bubble": bubble}
+def selection(values, descending=False):
+    """На каждой позиции ставить нужный крайний элемент остатка."""
+    for index in range(len(values) - 1):
+        best = index
+        for candidate in range(index + 1, len(values)):
+            if out_of_order(values[best], values[candidate], descending):
+                best = candidate
+        values[index], values[best] = values[best], values[index]
+
+
+METHODS = {"bubble": bubble, "selection": selection}
