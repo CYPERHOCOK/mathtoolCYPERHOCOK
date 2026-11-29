@@ -42,4 +42,25 @@ def insertion(values, descending=False):
         values[position] = current
 
 
-METHODS = {"bubble": bubble, "selection": selection, "insertion": insertion}
+def counting(values, descending=False):
+    """Перезаписать список, используя число повторений каждого значения."""
+    counts = [0] * (MAX_VALUE - MIN_VALUE + 1)
+    for value in values:
+        counts[value - MIN_VALUE] += 1
+
+    indices = range(len(counts))
+    if descending:
+        indices = range(len(counts) - 1, -1, -1)
+    position = 0
+    for index in indices:
+        for _ in range(counts[index]):
+            values[position] = index + MIN_VALUE
+            position += 1
+
+
+METHODS = {
+    "bubble": bubble,
+    "selection": selection,
+    "insertion": insertion,
+    "counting": counting,
+}
