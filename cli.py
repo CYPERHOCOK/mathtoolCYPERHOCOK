@@ -25,7 +25,18 @@ def build_parser():
     stopping = series.add_mutually_exclusive_group(required=True)
     stopping.add_argument("--terms", type=int, help="Количество слагаемых от 1 до 10000")
     stopping.add_argument("--eps", type=float, help="Точность 0 < eps <= 0.0001")
-    integrate = commands.add_parser("integrate", help="Метод левых прямоугольников", allow_abbrev=False)
+    integration_limits = ["Допустимые пределы для --from и --to:"]
+    for name in sorted(INTEGRATION_FORMULAS):
+        _, _, low, high, inclusive = INTEGRATION_FORMULAS[name]
+        left, right = ("[", "]") if inclusive else ("(", ")")
+        integration_limits.append(f"  {name}: {left}{low}; {high}{right}")
+    integrate = commands.add_parser(
+        "integrate",
+        help="Метод левых прямоугольников",
+        allow_abbrev=False,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="\n".join(integration_limits),
+    )
     integrate.add_argument("--func", choices=sorted(INTEGRATION_FORMULAS), required=True, help="Имя подынтегральной функции")
     integrate.add_argument("--from", dest="start", type=float, required=True, help="Нижний предел")
     integrate.add_argument("--to", dest="end", type=float, required=True, help="Верхний предел")
