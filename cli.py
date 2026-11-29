@@ -2,6 +2,8 @@
 
 import argparse
 
+from calc import arrays, sorting
+
 from calc.series import FORMULAS as SERIES_FORMULAS
 from calc.integration import FORMULAS as INTEGRATION_FORMULAS
 
@@ -28,4 +30,20 @@ def build_parser():
     integrate.add_argument("--from", dest="start", type=float, required=True, help="Нижний предел")
     integrate.add_argument("--to", dest="end", type=float, required=True, help="Верхний предел")
     integrate.add_argument("--steps", type=int, required=True, help="Количество шагов от 1 до 100000")
+    fill = commands.add_parser("fill", help="Генерация массива", allow_abbrev=False)
+    fill.add_argument("-c", "--count", type=int, required=True, help="Количество элементов")
+    fill.add_argument("--min", type=int, default=arrays.MIN_VALUE, help="Нижняя граница значений")
+    fill.add_argument("--max", type=int, default=arrays.MAX_VALUE, help="Верхняя граница значений")
+    fill.add_argument("--seed", type=int, help="Начальное значение генератора")
+    fill.add_argument("-o", "--output", help="Файл результата")
+
+    sort = commands.add_parser("sort", help="Сортировка массива", allow_abbrev=False)
+    sort.add_argument("-m", "--method", choices=sorted(sorting.METHODS), required=True, help="Метод сортировки")
+    sort.add_argument("--order", choices=("asc", "desc"), default="asc", help="Направление сортировки")
+    sort.add_argument("-i", "--input", help="Файл с массивом")
+    sort.add_argument("-o", "--output", help="Файл результата")
+
+    search = commands.add_parser("search", help="Двоичный поиск", allow_abbrev=False)
+    search.add_argument("-v", "--value", type=int, required=True, help="Искомое значение")
+    search.add_argument("-i", "--input", help="Файл с массивом по возрастанию")
     return parser

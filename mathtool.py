@@ -2,7 +2,7 @@
 
 import sys
 
-from calc import equation, integration, series, stats
+from calc import arrays, equation, integration, series, sorting, stats
 from cli import build_parser
 
 
@@ -97,11 +97,29 @@ def handle_integrate(args):
     return 0
 
 
+def handle_fill(args):
+    """Обработать команду генерации массива."""
+    raise ValueError("генерация пока не реализована")
+
+
+def handle_sort(args):
+    """Обработать команду сортировки массива."""
+    raise ValueError("сортировка пока не реализована")
+
+
+def handle_search(args):
+    """Обработать команду поиска в массиве."""
+    raise ValueError("поиск пока не реализован")
+
+
 HANDLERS = {
     "solve": handle_solve,
     "stats": handle_stats,
     "series": handle_series,
     "integrate": handle_integrate,
+    "fill": handle_fill,
+    "sort": handle_sort,
+    "search": handle_search,
 }
 
 
