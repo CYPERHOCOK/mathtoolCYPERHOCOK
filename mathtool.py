@@ -97,6 +97,48 @@ def handle_integrate(args):
     return 0
 
 
+def read_array(path):
+    """Прочитать целые числа из файла или с клавиатуры."""
+    if path is not None:
+        with open(path, encoding="utf-8-sig") as source:
+            text = source.read()
+    else:
+        if sys.stdin.isatty():
+            print("Введите целые числа. Для окончания нажмите Enter на пустой строке.", file=sys.stderr)
+        lines = []
+        while True:
+            try:
+                line = input()
+            except EOFError:
+                break
+            if not line.strip():
+                break
+            lines.append(line)
+        text = " ".join(lines)
+
+    values = []
+    for word in text.replace(",", " ").split():
+        try:
+            values.append(int(word))
+        except ValueError:
+            raise ValueError(f"{word} не является целым числом") from None
+        if len(values) > arrays.MAX_COUNT:
+            raise ValueError(f"количество элементов вне диапазона 1..{arrays.MAX_COUNT}")
+    arrays.validate_array(values)
+    return values
+
+
+def write_array(values, path):
+    """Напечатать массив или сохранить его одной строкой в UTF-8."""
+    text = " ".join(str(value) for value in values)
+    if path is None:
+        print(text)
+    else:
+        with open(path, "w", encoding="utf-8") as output:
+            output.write(text + "\n")
+        print(f"Записано элементов: {len(values)} в файл {path}")
+
+
 def handle_fill(args):
     """Обработать команду генерации массива."""
     raise ValueError("генерация пока не реализована")
