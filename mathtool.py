@@ -159,7 +159,15 @@ def handle_sort(args):
 
 def handle_search(args):
     """Обработать команду поиска в массиве."""
-    raise ValueError("поиск пока не реализован")
+    arrays.validate_search_value(args.value)
+    values = read_array(args.input)
+    arrays.validate_ascending(values)
+    index = arrays.binary_search(values, args.value)
+    if index is None:
+        print(f"Значение {args.value} не найдено.", file=sys.stderr)
+        return 1
+    print(f"Значение {args.value} имеет элемент с индексом {index + 1}.")
+    return 0
 
 
 HANDLERS = {

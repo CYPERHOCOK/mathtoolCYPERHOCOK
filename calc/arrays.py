@@ -28,3 +28,31 @@ def generate(count, low=MIN_VALUE, high=MAX_VALUE, seed=None):
     for _ in range(count):
         values.append(generator.randint(low, high))
     return values
+
+
+def validate_search_value(value):
+    """Проверить допустимый диапазон искомого числа."""
+    if abs(value) > MAX_SEARCH:
+        raise ValueError(f"искомое значение вне диапазона -{MAX_SEARCH}..{MAX_SEARCH}")
+
+
+def validate_ascending(values):
+    """Проверить, что числа расположены по неубыванию."""
+    for index in range(len(values) - 1):
+        if values[index] > values[index + 1]:
+            raise ValueError("массив не упорядочен по возрастанию")
+
+
+def binary_search(values, target):
+    """Найти индекс одного вхождения либо вернуть None."""
+    left = 0
+    right = len(values) - 1
+    while left <= right:
+        middle = (left + right) // 2
+        if values[middle] == target:
+            return middle
+        if values[middle] < target:
+            left = middle + 1
+        else:
+            right = middle - 1
+    return None
