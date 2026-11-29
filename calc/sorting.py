@@ -31,4 +31,15 @@ def selection(values, descending=False):
         values[index], values[best] = values[best], values[index]
 
 
-METHODS = {"bubble": bubble, "selection": selection}
+def insertion(values, descending=False):
+    """Вставлять очередное число в уже упорядоченную часть списка."""
+    for index in range(1, len(values)):
+        current = values[index]
+        position = index
+        while position > 0 and out_of_order(values[position - 1], current, descending):
+            values[position] = values[position - 1]
+            position -= 1
+        values[position] = current
+
+
+METHODS = {"bubble": bubble, "selection": selection, "insertion": insertion}
