@@ -112,6 +112,28 @@ def merge(values, descending=False):
     merge_sort(0, len(values) - 1)
 
 
+def heap(values, descending=False):
+    """Пирамидальная сортировка с размещением корня в конце кучи."""
+    def sift_down(index, size):
+        while True:
+            chosen = index
+            for child in (2 * index + 1, 2 * index + 2):
+                if child < size and out_of_order(values[child], values[chosen], descending):
+                    chosen = child
+            if chosen == index:
+                return
+            values[index], values[chosen] = values[chosen], values[index]
+            index = chosen
+
+    size = len(values)
+    for index in range(size // 2 - 1, -1, -1):
+        sift_down(index, size)
+
+    for end in range(size - 1, 0, -1):
+        values[0], values[end] = values[end], values[0]
+        sift_down(0, end)
+
+
 METHODS = {
     "bubble": bubble,
     "selection": selection,
@@ -119,4 +141,5 @@ METHODS = {
     "counting": counting,
     "quick": quick,
     "merge": merge,
+    "heap": heap,
 }
