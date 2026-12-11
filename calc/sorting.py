@@ -85,10 +85,38 @@ def quick(values, descending=False):
     partition_sort(0, len(values) - 1)
 
 
+def merge(values, descending=False):
+    """Сортировка слиянием с сохранением порядка равных элементов."""
+    def merge_sort(left, right):
+        if left >= right:
+            return
+
+        middle = (left + right) // 2
+        merge_sort(left, middle)
+        merge_sort(middle + 1, right)
+
+        merged = []
+        i, j = left, middle + 1
+        while i <= middle and j <= right:
+            if out_of_order(values[i], values[j], descending):
+                merged.append(values[j])
+                j += 1
+            else:
+                merged.append(values[i])
+                i += 1
+
+        merged.extend(values[i:middle + 1])
+        merged.extend(values[j:right + 1])
+        values[left:right + 1] = merged
+
+    merge_sort(0, len(values) - 1)
+
+
 METHODS = {
     "bubble": bubble,
     "selection": selection,
     "insertion": insertion,
     "counting": counting,
     "quick": quick,
+    "merge": merge,
 }
