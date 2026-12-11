@@ -1,10 +1,11 @@
-# Mathtool — лабораторные работы 1–3
+# Mathtool — лабораторные работы 1–4
 
 Гонжаленко Демид. Разработка консольных приложений.
 
 Приложение решает уравнения, вычисляет показатели числовой последовательности,
 суммирует ряды и приближённо вычисляет интегралы методом левых прямоугольников.
 В третьей лабораторной добавлены генерация, четыре сортировки и двоичный поиск.
+Четвёртая добавляет быструю, пирамидальную сортировки и сортировку слиянием.
 
 ## Запуск в PowerShell
 
@@ -14,7 +15,7 @@
 ```powershell
 py -3 mathtool.py --help
 py -3 mathtool.py fill -c 20 --min -10 --max 10 --seed 1 -o small.txt
-py -3 mathtool.py sort -m selection -i example.txt -o example_sorted.txt
+py -3 mathtool.py sort -m quick -i example.txt -o example_sorted.txt
 py -3 mathtool.py search -v 43 -i example_sorted.txt
 ```
 
@@ -47,7 +48,8 @@ py -3 mathtool.py search -v 43 -i example_sorted.txt
 
 - `fill` создаёт от 1 до 1 000 000 целых чисел в диапазоне от −100 до 100.
   `--seed` позволяет повторить результат, `-o` сохраняет его в файл.
-- `sort` принимает метод `bubble`, `selection`, `insertion` или `counting`.
+- `sort` принимает методы `bubble`, `selection`, `insertion`, `counting`,
+  `quick` (быстрая сортировка), `merge` (слияние) и `heap` (пирамидальная).
   По умолчанию порядок возрастающий, `--order desc` включает убывающий.
   Время самой сортировки выводится в stderr, итоговый массив или сообщение о записи — в stdout.
 - `search` ищет целое число с помощью двоичного поиска. Массив должен идти
@@ -67,7 +69,7 @@ py -3 mathtool.py search -v 43 -i example_sorted.txt
 - `calc/series.py` — функции слагаемых, таблица рядов и общие циклы суммирования.
 - `calc/integration.py` — функции, допустимые промежутки и цикл интегрирования.
 - `calc/arrays.py` — ограничения, генерация, проверки и двоичный поиск.
-- `calc/sorting.py` — четыре сортировки и таблица METHODS.
+- `calc/sorting.py` — семь сортировок и таблица METHODS.
 - `example.txt` и `small.txt` — примеры массивов.
 - `benchmark/` — массивы для повторения замеров.
 - `calc/__init__.py` — пустой файл пакета.
@@ -81,8 +83,8 @@ py -3 mathtool.py search -v 43 -i example_sorted.txt
 ## PyCharm
 
 Открой этот каталог mathtool как проект и выбери установленный Python 3.12 или новее.
-Для запуска в IDE выбери конфигурацию «Лаба 3 — сортировка». Она запускает
-mathtool.py с аргументами sort -m bubble -i small.txt.
+Для новых методов выбери в PyCharm `lab 4 sort quick`, `lab 4 sort merge`
+или `lab 4 sort heap`. Они сортируют массив из `example.txt`.
 Для замеров используй Terminal без отладчика. Таблица замеров находится в tests.txt.
 
 ## Проверка и сдача
@@ -94,5 +96,6 @@ mathtool.py с аргументами sort -m bubble -i small.txt.
 
 История Git содержит отдельные этапы переноса уравнения, перехода на argparse,
 добавления обработчиков, stats, series и integrate. В ветке lab3 отдельными коммитами сохранены генерация, четыре сортировки, поиск и тестирование.
+В ветке lab4 сохранены три новые сортировки, проверки и сравнение времени.
 
 Репозиторий для сдачи: https://github.com/CYPERHOCOK/mathtoolCYPERHOCOK
