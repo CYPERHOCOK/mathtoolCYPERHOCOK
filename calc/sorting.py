@@ -58,9 +58,37 @@ def counting(values, descending=False):
             position += 1
 
 
+def quick(values, descending=False):
+    """Быстрая сортировка с опорным значением из середины."""
+    def partition_sort(left, right):
+        while left < right:
+            pivot = values[(left + right) // 2]
+            i, j = left, right
+            while i <= j:
+                while out_of_order(pivot, values[i], descending):
+                    i += 1
+                while out_of_order(values[j], pivot, descending):
+                    j -= 1
+                if i <= j:
+                    values[i], values[j] = values[j], values[i]
+                    i += 1
+                    j -= 1
+
+            # Меньшую часть сортируем рекурсивно, большую обрабатываем циклом.
+            if j - left < right - i:
+                partition_sort(left, j)
+                left = i
+            else:
+                partition_sort(i, right)
+                right = j
+
+    partition_sort(0, len(values) - 1)
+
+
 METHODS = {
     "bubble": bubble,
     "selection": selection,
     "insertion": insertion,
     "counting": counting,
+    "quick": quick,
 }
