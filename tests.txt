@@ -1653,3 +1653,58 @@ insertion — примерно в 99–110 раз. У трёх старых ме
 Быстрее всех на этих данных оказался counting. Он считает повторы,
 а затем обходит 201 счётчик для диапазона от -100 до 100. Его время
 O(n + k), где k — ширина диапазона, равная 201 в этой лабораторной.
+
+Лабораторная работа 5. Поиск, перемешивание и модульные тесты
+
+python mathtool.py select -k 4 -i selection.txt --seed 1
+Значение порядковой статистики: 35
+Код 0.
+
+python mathtool.py select -k 0 -i selection.txt
+python mathtool.py select -k 10 -i selection.txt
+Для обеих команд в stderr выводится ошибка диапазона k. Код 1.
+
+python mathtool.py select -k abc -i selection.txt
+Ошибка argparse в stderr. Код 2.
+
+python mathtool.py shuffle -i selection.txt --seed 1 -o shuffled.txt
+Записано элементов: 9 в файл shuffled.txt
+Массив перемешан.
+Код 0.
+
+python mathtool.py shuffle -i selection.txt --seed 1 -o shuffled2.txt
+Записано элементов: 9 в файл shuffled2.txt
+Массив перемешан.
+Код 0. Оба файла содержат одну и ту же строку:
+50 87 11 61 80 12 20 71 35
+
+python mathtool.py sort -m quick -i shuffled.txt -o ordered.txt
+python mathtool.py search -v 35 -i ordered.txt
+Значение 35 имеет элемент с индексом 4.
+Коды 0.
+
+python mathtool.py select -k 2
+Ввод: 5, 2 2 9 и пустая строка.
+Значение порядковой статистики: 2
+Код 0.
+
+python mathtool.py shuffle --seed 1
+Ввод: 1 2 3 и пустая строка.
+2 3 1
+Массив перемешан.
+Код 0.
+
+python mathtool.py select -k 1
+python mathtool.py shuffle
+Для каждой команды по отдельности проверить пустую строку, 101 и текст abc.
+В каждом случае сообщение об ошибке данных в stderr, код 1.
+
+python mathtool.py select -k 1 -i missing.txt
+python mathtool.py shuffle -i missing.txt
+Если файла нет, ошибка чтения в stderr, код 1.
+
+python mathtool.py shuffle -i selection.txt -o .
+Ошибка записи в каталог, код 1.
+
+python -m unittest discover -s tests -v
+Ожидается 13 тестов, итог OK.
