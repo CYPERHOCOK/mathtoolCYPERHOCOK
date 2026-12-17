@@ -56,3 +56,11 @@ def binary_search(values, target):
         else:
             right = middle - 1
     return None
+
+
+def shuffle(values, seed=None):
+    """Перемешать список на месте алгоритмом Фишера–Йетса."""
+    rng = random.Random(seed)
+    for index in range(len(values) - 1, 0, -1):
+        chosen = rng.randint(0, index)
+        values[index], values[chosen] = values[chosen], values[index]
