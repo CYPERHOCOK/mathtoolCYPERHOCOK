@@ -9,9 +9,9 @@ from calc.integration import FORMULAS as INTEGRATION_FORMULAS
 
 
 def build_parser():
-    """Создать разборщик с отдельными параметрами четырёх команд."""
+    """Создать разборщик с отдельными параметрами команд."""
     parser = argparse.ArgumentParser(
-        prog="mathtool", description="Уравнения, статистика, ряды и интегралы.",
+        prog="mathtool", description="Уравнения, статистика, ряды, интегралы и обработка массивов.",
         allow_abbrev=False,
     )
     commands = parser.add_subparsers(dest="command")
@@ -57,4 +57,14 @@ def build_parser():
     search = commands.add_parser("search", help="Двоичный поиск", allow_abbrev=False)
     search.add_argument("-v", "--value", type=int, required=True, help="Искомое значение")
     search.add_argument("-i", "--input", help="Файл с массивом по возрастанию")
+
+    select = commands.add_parser("select", help="Поиск k-го числа по возрастанию", allow_abbrev=False)
+    select.add_argument("-k", "--rank", type=int, required=True, help="Номер от 1 до длины массива")
+    select.add_argument("-i", "--input", help="Файл с массивом")
+    select.add_argument("--seed", type=int, help="Начальное значение генератора")
+
+    shuffle = commands.add_parser("shuffle", help="Перемешивание массива", allow_abbrev=False)
+    shuffle.add_argument("-i", "--input", help="Файл с массивом")
+    shuffle.add_argument("-o", "--output", help="Файл результата")
+    shuffle.add_argument("--seed", type=int, help="Начальное значение генератора")
     return parser

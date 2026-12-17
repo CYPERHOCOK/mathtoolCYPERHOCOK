@@ -3,7 +3,7 @@
 import sys
 from time import perf_counter
 
-from calc import arrays, equation, integration, series, sorting, stats
+from calc import arrays, equation, integration, selection, series, sorting, stats
 from cli import build_parser
 
 
@@ -180,6 +180,23 @@ def handle_search(args):
     return 0
 
 
+def handle_select(args):
+    """Найти порядковую статистику в исходном массиве."""
+    values = read_array(args.input)
+    result = selection.statistic(values, args.rank, args.seed)
+    print(f"Значение порядковой статистики: {result}")
+    return 0
+
+
+def handle_shuffle(args):
+    """Перемешать массив и вывести его или сохранить в файл."""
+    values = read_array(args.input)
+    arrays.shuffle(values, args.seed)
+    write_array(values, args.output)
+    print("Массив перемешан.")
+    return 0
+
+
 HANDLERS = {
     "solve": handle_solve,
     "stats": handle_stats,
@@ -188,6 +205,8 @@ HANDLERS = {
     "fill": handle_fill,
     "sort": handle_sort,
     "search": handle_search,
+    "select": handle_select,
+    "shuffle": handle_shuffle,
 }
 
 
